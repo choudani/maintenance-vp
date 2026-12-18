@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14284b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Maintenance VP</title>
+<style>
+:root{--navy:#14284b;--amber:#f5a300;--bg:#f2f4f8;--card:#fff;--line:#d9dee8;--ok:#1b8a4b;--ko:#c62828;--mut:#667085;--txt:#17202e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:16px;padding-bottom:96px}
+.top{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:4px solid var(--amber);position:sticky;top:0;z-index:5}
+.top h1{margin:0;font-size:18px;line-height:1.25}
+.top .sub{font-size:12.5px;opacity:.8;margin-top:2px}
+.top .row{display:flex;align-items:center;gap:10px}
+.top .back{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;font-size:20px;width:40px;height:40px;flex:none}
+.wrap{padding:12px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12.5px;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt)}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.school{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;font:inherit;color:inherit}
+.school .n{font-weight:700}
+.school .m{font-size:12.5px;color:var(--mut);margin-top:2px}
+.bar{height:8px;background:#e6eaf2;border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber)}
+.bar.full i{background:var(--ok)}
+.pill{display:inline-block;font-size:12px;border-radius:20px;padding:2px 9px;font-weight:700;margin-left:4px}
+.pill.ok{background:#e3f5ea;color:var(--ok)}
+.pill.ko{background:#fde7e7;color:var(--ko)}
+.pill.gr{background:#eceff5;color:var(--mut)}
+.btn{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;background:var(--navy);color:#fff}
+.btn.am{background:var(--amber);color:#1b1500}
+.btn.gh{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.rd{background:#fff;color:var(--ko);border:1px solid #f0b9b9}
+.btn.sm{padding:9px 12px;font-size:14px}
+.btn.blk{width:100%}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:6}
+.dock .btn{flex:1}
+.dev{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;font:inherit;color:inherit}
+.dev .no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.dev .t{flex:1;min-width:0}
+.dev .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .t small{color:var(--mut)}
+.chk{margin-top:6px}
+.chk .lb{font-size:14px;font-weight:600;margin-bottom:5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 6px;font:inherit;font-weight:700;color:var(--mut)}
+.seg button.on.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg button.on.ko{background:var(--ko);border-color:var(--ko);color:#fff}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff7e0;border:1px solid #f2d27a;border-radius:12px;padding:11px 12px;margin-top:12px;font-weight:600}
+.tog button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 16px;font:inherit;font-weight:700;color:var(--mut)}
+.tog button.on{background:var(--amber);border-color:var(--amber);color:#1b1500}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+table.s{width:100%;border-collapse:collapse;font-size:13.5px}
+table.s td,table.s th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}
+table.s td.r,table.s th.r{text-align:right}
+.hint{font-size:13px;color:var(--mut);margin:6px 2px}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}
+.pvbar{display:flex;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.pvbar .btn{flex:1}
+.sheets{padding:8px;display:flex;flex-direction:column;align-items:center;gap:12px}
+
+/* ---------- feuille A4 ---------- */
+.sheet{background:#fff;width:210mm;min-height:297mm;padding:10mm;box-shadow:0 2px 12px rgba(0,0,0,.18);color:#1a2233;font-size:9pt;font-family:Arial,Helvetica,sans-serif;transform-origin:top left;display:flex;flex-direction:column}
+.sheet .hd{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;font-size:7.5pt;line-height:1.45;color:#3a4558;padding-bottom:6px}
+.sheet .hd div:nth-child(2){text-align:center}
+.sheet .hd div:nth-child(3){text-align:right}
+.sheet .rule{height:3px;background:#14284b;border-radius:2px;position:relative;margin-bottom:9px}
+.sheet .rule:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:#f5a300;border-radius:2px}
+.sheet .brand{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 8px}
+.sheet .brand .nm{font-size:15pt;font-weight:800;color:#14284b;letter-spacing:.4px;line-height:1}
+.sheet .brand .nm i{display:block;font-style:normal;font-size:7.5pt;font-weight:400;color:#5b667a;letter-spacing:0;margin-top:3px}
+.sheet .brand .ch{text-align:right;font-size:8pt;color:#3a4558;line-height:1.5}
+.sheet .brand .ch b{color:#14284b}
+.sheet .tt{background:#14284b;color:#fff;border-radius:7px;text-align:center;padding:7px 10px 6px;border-bottom:3px solid #f5a300}
+.sheet .tt h2{margin:0;font-size:14pt;letter-spacing:1.5px;text-transform:uppercase}
+.sheet .tt div{font-size:8pt;opacity:.9;margin-top:2px}
+.sheet .ig{display:grid;grid-template-columns:1fr 1fr;margin-top:9px;border:1px solid #c9d2e3;border-radius:7px;overflow:hidden}
+.sheet .ig>div{padding:4px 9px 5px;border-bottom:1px solid #e3e8f2;min-height:10mm}
+.sheet .ig>div:nth-child(odd){border-right:1px solid #e3e8f2}
+.sheet .ig>div.w{grid-column:1/3;border-right:0}
+.sheet .ig>div:nth-last-child(-n+2){border-bottom:0}
+.sheet .ig>div.w:last-child{border-bottom:0}
+.sheet .ig small{display:block;font-size:6.5pt;text-transform:uppercase;letter-spacing:.6px;color:#6a7589;margin-bottom:1px}
+.sheet .ig b{font-size:9.5pt;color:#14284b}
+.sheet .ig span{font-size:9pt}
+.sheet table.dv{margin-top:10px;table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;border:1px solid #c9d2e3;border-radius:7px;overflow:hidden}
+.sheet table.dv th{background:#14284b;color:#fff;padding:5px 1px;font-size:6.8pt;line-height:1.2;font-weight:700;border-right:1px solid #2b4170}
+.sheet table.dv th:last-child{border-right:0}
+.sheet table.dv td{padding:3px 2px;font-size:8pt;text-align:center;overflow-wrap:anywhere;height:8mm;vertical-align:middle;border-top:1px solid #e3e8f2;border-right:1px solid #eef1f7}
+.sheet table.dv td:last-child{border-right:0}
+.sheet table.dv tbody tr:nth-child(even) td{background:#f5f8fd}
+.sheet table.dv td.l{text-align:left;padding-left:4px}
+.sheet table.dv td.n{font-weight:700;color:#14284b}
+.sheet table.dv td small{display:block;color:#5b667a;font-size:6.5pt}
+.sheet table.dv td b.sn{font-family:"Courier New",monospace;font-size:8pt;letter-spacing:.3px}
+.sheet thead{display:table-header-group}
+.sheet tr{page-break-inside:avoid;break-inside:avoid}
+.sheet .okm{color:#1b8a4b;font-weight:700;font-size:10pt}
+.sheet .kom{color:#c62828;font-weight:700;font-size:10pt}
+.sheet .nc{color:#a3acbb}
+.sheet .yes,.sheet .no{display:inline-block;min-width:9mm;padding:1px 0;border-radius:9px;font-size:7pt;font-weight:700}
+.sheet .yes{background:#e3f5ea;color:#1b8a4b}
+.sheet .no{background:#eef1f6;color:#8590a3}
+.sheet .bilan{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.sheet .bilan div{border:1px solid #d6dcea;border-top:3px solid #14284b;border-radius:6px;padding:5px 6px 6px;text-align:center;font-size:7.5pt;color:#4a5567;background:#fbfcfe}
+.sheet .bilan div:nth-child(2){border-top-color:#c62828}
+.sheet .bilan div:nth-child(3){border-top-color:#f5a300}
+.sheet .bilan div:nth-child(4){border-top-color:#1b8a4b}
+.sheet .bilan b{display:block;font-size:14pt;color:#14284b;line-height:1.2}
+.sheet .leg{font-size:7pt;margin-top:7px;color:#5b667a}
+.sheet .gen{margin-top:8px;border:1px solid #c9d2e3;border-left:3px solid #f5a300;border-radius:5px;padding:5px 8px;min-height:12mm;font-size:8.5pt}
+.sheet .sp{flex:1}
+.sheet .sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:12px;page-break-inside:avoid;break-inside:avoid}
+.sheet .sig>div{border:1px solid #c9d2e3;border-radius:7px;height:36mm;display:flex;flex-direction:column;overflow:hidden}
+.sheet .sig .h{background:#eef2f9;padding:4px 8px;font-size:8.5pt;font-weight:700;color:#14284b;border-bottom:1px solid #c9d2e3}
+.sheet .sig .h small{display:block;font-weight:400;color:#5b667a;font-size:7pt}
+.sheet .sig .f{margin-top:auto;text-align:center;font-style:italic;font-size:7pt;color:#8590a3;padding:3px;border-top:1px dashed #c9d2e3}
+.sheet .ft{margin-top:10px;padding-top:5px;border-top:1px solid #c9d2e3;display:flex;justify-content:space-between;gap:8px;font-size:6.8pt;color:#5b667a}
+
+@media print{
+  @page{size:A4;margin:10mm 10mm 12mm;@bottom-right{content:"Page " counter(page) " / " counter(pages);font:7pt Arial,sans-serif;color:#8590a3}}
+  html,body{background:#fff}
+  body{padding:0}
+  .noprint{display:none!important}
+  .sheets{padding:0;display:block}
+  .sheet{zoom:1!important;box-shadow:none;width:auto;min-height:268mm;padding:0;page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+
+<script>
+"use strict";
+/* ============ Données de départ (tirées des termes de référence) ============ */
+const SCHOOLS=[
+['07620G','Bni Oukil Centre','Primaire','Bni Oukil',18],
+['07370K','Ecole Bradia Centre','Primaire','Bradia',13],
+['27107N','Ecole Lebradia El Jadida','Primaire','Bradia',12],
+['27756U','Ecole Abo Hanifa Annooman','Primaire','Dar Ould Zidouh',12],
+['28994P','Ecole Primaire Bilal Ibn Rabah','Primaire','Fquih Ben Salah (Mun.)',11],
+['07328P','Ibnou Rochd','Primaire','Fquih Ben Salah (Mun.)',6],
+['18736P','Naziha','Primaire','Fquih Ben Salah (Mun.)',12],
+['07335X','Ouled Sidi Chenane 1','Primaire','Fquih Ben Salah (Mun.)',10],
+['07583S','Ecole Lagrine','Primaire','Fquih Ben Salah (Mun.)',8],
+['07573F','Ouled Rguia Centre','Primaire','Hel Merbaa',14],
+['07369J','Ecole Fquih Ben Salah Elgharbia','Primaire','Krifate',12],
+['27251V','Ecole Zineb Ennafzaouia','Primaire','Krifate',12],
+['07350N','Essafa','Primaire','Ouled Ayad (Mun.)',10],
+['27533B','Ecole Mohamed Aabed Al Jabri','Primaire','Ouled Zmam',11],
+['07689G','Collège Abdelmalek Essaadi','Collège','Ouled Zmam',26],
+['07366F','Ngar','Primaire','Sidi Aissa Ben Ali',10],
+['07435F','Krazza Centre','Primaire','Sidi Hammadi',16],
+['07441M','Lahbabis Centre','Primaire','Sidi Hammadi',7],
+['18741V','Ecole Maamel Souk Sebt','Primaire','Souk Sebt Ouled Nemma (Mun.)',9],
+['27758W','Ecole Almotanabbi','Primaire','Souk Sebt Ouled Nemma (Mun.)',12],
+['27608H','Lycée Collégial Errazi','Collège','Souk Sebt Ouled Nemma (Mun.)',14],
+['07322H','Ecole Al Irfane','Primaire','Souk Sebt Ouled Nemma (Mun.)',14],
+['07365E','Ouled Bouazza','Primaire','Ouled Bourahmoun',16]
+];
+const CHECKS=[
+ ['vp','Vidéoprojecteur','VP','Anomalie'],
+ ['lampe','Lampe','Lampe','À remplacer'],
+ ['hdmi','Câble HDMI','HDMI','Défectueux'],
+ ['alim','Alimentation électrique','Alim.','Anomalie'],
+ ['fix','Fixation au plafond','Fixat.','Anomalie'],
+ ['tele','Télécommande / piles','Télécom.','Anomalie'],
+ ['dongle','Dongle Wi-Fi','Dongle','Anomalie']
+];
+const KEY='vp_maintenance_v1';
+const DEF={entreprise:'NETIOPT SARL',activite:'Maintenance, Réseaux & Services Informatiques',adresse:'IMM 9 RUE RIYAD APPT N 5 HASSAN, RABAT',tel:'0682392157',email:'contact@netiopt.com',ice:'003897815000018',if:'71937022',tp:'25115978',bc:'',technicien:'',model:'Epson EB-X49'};
+
+/* ============ État & stockage ============ */
+let S;
+function freshState(){
+  return {settings:Object.assign({},DEF),
+    schools:SCHOOLS.map(s=>({id:s[0],name:s[1],cycle:s[2],commune:s[3],expected:s[4],date:'',technicien:'',note:'',devices:[]}))};
+}
+function load(){
+  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+  if(!S||!S.schools){S=freshState()}
+  S.settings=S.settings||{};Object.keys(DEF).forEach(k=>{if(!S.settings[k])S.settings[k]=DEF[k]});if(String(S.settings.email).toLowerCase()==='aymanben0707@gmail.com')S.settings.email=DEF.email;
+}
+let saveWarned=false;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}
+  catch(e){if(!saveWarned){saveWarned=true;alert("Impossible d'enregistrer sur ce téléphone (stockage plein ou bloqué). Exportez une sauvegarde.")}}
+}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const school=id=>S.schools.find(x=>x.id===id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=d=>d?d.split('-').reverse().join('/'):'';
+function anomalies(d){return CHECKS.filter(c=>d[c[0]]==='ko').length}
+function unchecked(d){return CHECKS.filter(c=>!d[c[0]]).length}
+function newDevice(){return {salle:'',model:S.settings.model||'',serial:'',lampH:'',vp:'',lampe:'',hdmi:'',alim:'',fix:'',tele:'',dongle:'',hdmiRemp:false,obs:''}}
+function totals(){
+  let dev=0,exp=0,started=0,done=0;
+  S.schools.forEach(s=>{dev+=s.devices.length;exp+=s.expected||0;if(s.devices.length)started++;if(s.expected&&s.devices.length>=s.expected)done++});
+  return {dev,exp,started,done};
+}
+
+/* ============ Navigation ============ */
+let V={name:'home'};const stack=[];
+function go(v){stack.push(V);V=v;history.pushState({},'');render();window.scrollTo(0,0)}
+function back(){if(stack.length){history.back()}}
+window.addEventListener('popstate',()=>{if(stack.length){V=stack.pop();render()}else{history.pushState({},'')}});
+history.replaceState({},'');history.pushState({},'');
+
+/* ============ Vues ============ */
+function render(){
+  const app=$('app');
+  if(V.name==='home')app.innerHTML=homeV();
+  else if(V.name==='school')app.innerHTML=schoolV();
+  else if(V.name==='device')app.innerHTML=deviceV();
+  else if(V.name==='summary')app.innerHTML=summaryV();
+  else if(V.name==='preview')app.innerHTML=previewV();
+  if(V.name==='home')renderList();
+}
+function topbar(title,sub,withBack){
+  return `<div class="top noprint"><div class="row">${withBack?'<button class="back" data-act="back" aria-label="Retour">←</button>':''}<div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div></div>`;
+}
+function homeV(){
+  const t=totals();
+  return topbar('Maintenance vidéoprojecteurs','DP Fquih Ben Salah'+(S.settings.bc?' · BC '+esc(S.settings.bc):''),false)+
+  `<div class="wrap noprint">
+    <div class="stats"><div class="stat"><b>${t.dev} / ${t.exp}</b><span>appareils enregistrés</span></div>
+    <div class="stat"><b>${t.done} / ${S.schools.length}</b><span>écoles terminées</span></div></div>
+    <input id="q" type="search" placeholder="Rechercher une école…" data-act-input="search" style="margin-bottom:10px">
+    <div id="list"></div>
+  </div>
+  <div class="dock noprint"><button class="btn gh" data-act="summary">Récap / Export</button><button class="btn am" data-act="add-school">+ École</button></div>`;
+}
+function renderList(){
+  const q=($('q')?$('q').value:'').toLowerCase().trim();
+  const L=S.schools.filter(s=>!q||(s.name+' '+s.id+' '+s.commune).toLowerCase().includes(q));
+  $('list').innerHTML=L.length?L.map(s=>{
+    const n=s.devices.length,e=s.expected||0,p=e?Math.min(100,Math.round(n/e*100)):(n?100:0);
+    const an=s.devices.filter(d=>anomalies(d)>0).length;
+    return `<button class="school" data-act="open-school" data-id="${esc(s.id)}">
+      <div class="n">${esc(s.name)} <span class="pill ${n>=e&&e?'ok':'gr'}">${n}/${e}</span>${an?`<span class="pill ko">${an} anomalie${an>1?'s':''}</span>`:''}</div>
+      <div class="m">${esc(s.id)} · ${esc(s.commune)} · ${esc(s.cycle)}</div>
+      <div class="bar ${p>=100?'full':''}"><i style="width:${p}%"></i></div></button>`;
+  }).join(''):'<div class="empty">Aucune école trouvée</div>';
+}
+function schoolV(){
+  const s=school(V.id);const n=s.devices.length,e=s.expected||0;
+  const devs=s.devices.map((d,i)=>{
+    const a=anomalies(d),u=unchecked(d);
+    return `<button class="dev" data-act="open-dev" data-i="${i}"><div class="no">${i+1}</div>
+      <div class="t"><b>${esc(d.salle||'Salle ?')} · ${esc(d.serial||'N° série ?')}</b>
+      <small>${esc(d.model||'')}${d.lampH!==''?' · lampe '+esc(d.lampH)+' h':''}${d.hdmiRemp?' · HDMI remplacé':''}</small></div>
+      ${a?`<span class="pill ko">${a} ✗</span>`:u?`<span class="pill gr">${u} à voir</span>`:'<span class="pill ok">✓ OK</span>'}</button>`;
+  }).join('');
+  return topbar(esc(s.name),esc(s.id)+' · '+n+' / '+e+' appareils',true)+
+  `<div class="wrap noprint">
+    <div class="card">
+      <div class="grid2"><div><label>Date d'intervention</label><input type="date" data-b="s.date" value="${esc(s.date)}"></div>
+      <div><label>Technicien</label><input data-b="s.technicien" placeholder="${esc(S.settings.technicien||'Nom')}" value="${esc(s.technicien)}"></div></div>
+    </div>
+    <details><summary>Infos de l'école (modifier)</summary>
+      <label>Nom de l'établissement</label><input data-b="s.name" value="${esc(s.name)}">
+      <div class="grid2"><div><label>Code</label><input data-b="s.id2" value="${esc(s.id)}" disabled></div>
+      <div><label>Appareils prévus</label><input type="number" inputmode="numeric" data-b="s.expected" value="${esc(s.expected)}"></div></div>
+      <div class="grid2"><div><label>Commune</label><input data-b="s.commune" value="${esc(s.commune)}"></div>
+      <div><label>Cycle</label><input data-b="s.cycle" value="${esc(s.cycle)}"></div></div>
+      <button class="btn rd sm" style="margin-top:12px" data-act="del-school">Supprimer cette école</button>
+    </details>
+    ${devs||'<div class="empty">Aucun appareil enregistré.<br>Appuyez sur « + Appareil ».</div>'}
+    <label>Observations générales sur l'école</label>
+    <textarea data-b="s.note" placeholder="Ex : coupures d'électricité, salle fermée…">${esc(s.note)}</textarea>
+  </div>
+  <div class="dock noprint"><button class="btn gh" data-act="preview" data-id="${esc(s.id)}">Fiche A4</button><button class="btn am" data-act="add-dev">+ Appareil</button></div>`;
+}
+function seg(d,c){
+  const v=d[c[0]];
+  return `<div class="chk"><div class="lb">${c[1]}</div><div class="seg">
+   <button class="${v==='ok'?'on ok':''}" data-act="set" data-k="${c[0]}" data-v="ok">✓ OK</button>
+   <button class="${v==='ko'?'on ko':''}" data-act="set" data-k="${c[0]}" data-v="ko">✗ ${c[3]}</button></div></div>`;
+}
+function deviceV(){
+  const s=school(V.id),d=s.devices[V.i];
+  return topbar('Appareil n° '+(V.i+1),esc(s.name),true)+
+  `<div class="wrap noprint">
+    <div class="card">
+      <label>Salle / classe</label><input data-b="d.salle" value="${esc(d.salle)}" placeholder="Ex : 3AP, Salle 2…">
+      <div class="grid2"><div><label>Modèle</label><input data-b="d.model" value="${esc(d.model)}"></div>
+      <div><label>Heures lampe</label><input type="number" inputmode="numeric" data-b="d.lampH" value="${esc(d.lampH)}" placeholder="h"></div></div>
+      <label>N° de série</label><input data-b="d.serial" value="${esc(d.serial)}" autocapitalize="characters" placeholder="Serial number">
+    </div>
+    <div class="card">
+      <button class="btn gh blk sm" data-act="all-ok">Tout mettre sur ✓ OK</button>
+      ${CHECKS.map(c=>seg(d,c)).join('')}
+      <div class="tog"><span>Câble HDMI remplacé par un neuf</span><button class="${d.hdmiRemp?'on':''}" data-act="remp">${d.hdmiRemp?'OUI':'NON'}</button></div>
+      <label>Observations</label><textarea data-b="d.obs" placeholder="Anomalies, remarques…">${esc(d.obs)}</textarea>
+    </div>
+    <button class="btn rd sm" data-act="del-dev">Supprimer cet appareil</button>
+  </div>
+  <div class="dock noprint"><button class="btn gh" data-act="save-dev">Terminer</button><button class="btn am" data-act="save-next">Suivant +</button></div>`;
+}
+function summaryV(){
+  const t=totals();
+  const rows=S.schools.map(s=>`<tr><td>${esc(s.name)}</td><td class="r">${s.devices.length}/${s.expected||0}</td></tr>`).join('');
+  return topbar('Récapitulatif & export','',true)+
+  `<div class="wrap noprint">
+   <div class="card"><b>Paramètres (apparaissent sur les fiches)</b>
+     <label>Entreprise / prestataire</label><input data-b="g.entreprise" value="${esc(S.settings.entreprise)}">
+     <label>Activité</label><input data-b="g.activite" value="${esc(S.settings.activite)}">
+     <label>Adresse</label><input data-b="g.adresse" value="${esc(S.settings.adresse)}">
+     <div class="grid2"><div><label>Téléphone</label><input data-b="g.tel" value="${esc(S.settings.tel)}"></div>
+     <div><label>E-mail</label><input data-b="g.email" value="${esc(S.settings.email)}"></div></div>
+     <div class="grid2"><div><label>ICE</label><input data-b="g.ice" value="${esc(S.settings.ice)}"></div>
+     <div><label>IF</label><input data-b="g.if" value="${esc(S.settings.if)}"></div></div>
+     <label>TP</label><input data-b="g.tp" value="${esc(S.settings.tp)}">
+     <div class="grid2"><div><label>N° bon de commande</label><input data-b="g.bc" value="${esc(S.settings.bc)}" placeholder="…/EXP/2026"></div>
+     <div><label>Technicien (par défaut)</label><input data-b="g.technicien" value="${esc(S.settings.technicien)}"></div></div>
+     <label>Modèle par défaut des nouveaux appareils</label><input data-b="g.model" value="${esc(S.settings.model)}"></div>
+   <div class="card"><b>Exports</b>
+     <div style="display:grid;gap:8px;margin-top:10px">
+     <button class="btn am" data-act="preview-all">Fiches A4 de toutes les écoles (PDF)</button>
+     <button class="btn" data-act="csv">Exporter Excel (CSV)</button>
+     <button class="btn gh" data-act="json">Sauvegarde complète (fichier)</button>
+     <button class="btn gh" data-act="import">Restaurer une sauvegarde</button></div>
+     <div class="hint">Faites une sauvegarde de temps en temps et envoyez-la vous (WhatsApp, e-mail). Si le navigateur est réinitialisé, les données locales disparaissent.</div></div>
+   <div class="card"><b>Avancement : ${t.dev} / ${t.exp} appareils</b>
+     <table class="s" style="margin-top:8px">${rows}</table></div>
+  </div>`;
+}
+function previewV(){
+  const ids=V.ids;
+  const z=Math.min(1,(Math.min(window.innerWidth,900)-16)/794);
+  const sheets=ids.map(id=>sheetHTML(school(id))).join('')||'<div class="empty">Aucune école avec des appareils.</div>';
+  return `<div class="pvbar noprint"><button class="btn gh" data-act="back">← Retour</button><button class="btn am" data-act="print">Imprimer / PDF</button></div>
+  <div class="hint noprint" style="padding:0 12px">Dans la fenêtre d'impression : choisir « Enregistrer au format PDF », format A4.</div>
+  <div class="sheets" style="--z:${z}">${sheets.replace(/<div class="sheet">/g,`<div class="sheet" style="zoom:${z}">`)}</div>`;
+}
+
+/* ============ Fiche A4 ============ */
+function mark(v,koTxt){
+  if(v==='ok')return '<span class="okm">✓</span>';
+  if(v==='ko')return '<span class="kom">✗</span>';
+  return '–';
+}
+function sheetHTML(s){
+  const st=S.settings;
+  const n=s.devices.length;
+  const lampes=s.devices.filter(d=>d.lampe==='ko').length;
+  const remp=s.devices.filter(d=>d.hdmiRemp).length;
+  const anom=s.devices.filter(d=>anomalies(d)>0).length;
+  const tech=s.technicien||st.technicien||'';
+  const rows=s.devices.map((d,i)=>`<tr>
+    <td class="n">${i+1}</td><td>${esc(d.salle)}</td>
+    <td class="l"><small>${esc(d.model)}</small><b class="sn">${esc(d.serial)}</b></td>
+    <td>${esc(d.lampH)}</td>
+    ${CHECKS.map(c=>`<td>${mark(d[c[0]])}</td>`).join('')}
+    <td>${d.hdmiRemp?'<span class="yes">OUI</span>':'<span class="no">NON</span>'}</td>
+    <td class="l">${esc(d.obs)}</td></tr>`).join('');
+  return `<div class="sheet">
+  <div class="hd"><div>Royaume du Maroc<br>Ministère de l'Éducation Nationale<br>Direction Provinciale de Fquih Ben Salah</div>
+  <div>المملكة المغربية<br>وزارة التربية الوطنية<br>المديرية الإقليمية بالفقيه بن صالح</div>
+  <div>Programme des Écoles<br>et Collèges Pionniers</div></div>
+  <div class="rule"></div>
+  <div class="brand"><div class="nm">${esc(st.entreprise)}<i>${esc(st.activite)}</i></div>
+   <div class="ch">${st.bc?'Bon de commande n° <b>'+esc(st.bc)+'</b><br>':''}Date d'intervention : <b>${fdate(s.date)||'—'}</b></div></div>
+  <div class="tt"><h2>Fiche d'intervention</h2><div>Maintenance préventive et corrective du dispositif de vidéoprojection</div></div>
+  <div class="ig">
+   <div class="w"><small>Établissement</small><b>${esc(s.name)}</b></div>
+   <div><small>Code</small><span>${esc(s.id)}</span></div><div><small>Cycle</small><span>${esc(s.cycle)}</span></div>
+   <div><small>Commune</small><span>${esc(s.commune)}</span></div><div><small>Technicien</small><span>${esc(tech)||'&nbsp;'}</span></div>
+  </div>
+  <table class="dv"><colgroup><col style="width:5%"><col style="width:8%"><col style="width:17%"><col style="width:7%">
+   ${CHECKS.map(()=>'<col style="width:5.7%">').join('')}<col style="width:8%"><col></colgroup>
+  <thead><tr><th>N°</th><th>Salle</th><th>Modèle<br>N° de série</th><th>Lampe<br>(h)</th>
+   ${CHECKS.map(c=>`<th>${c[2]}</th>`).join('')}<th>HDMI<br>remplacé</th><th>Observations</th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="13" style="height:14mm">Aucun appareil enregistré</td></tr>'}</tbody></table>
+  <div class="bilan">
+   <div><b>${n} / ${s.expected||0}</b>appareils contrôlés</div>
+   <div><b>${anom}</b>appareils avec anomalie</div>
+   <div><b>${lampes}</b>lampes à remplacer</div>
+   <div><b>${remp}</b>câbles HDMI remplacés</div></div>
+  <div class="leg"><span class="okm" style="font-size:8pt">✓</span> conforme &nbsp;·&nbsp; <span class="kom" style="font-size:8pt">✗</span> anomalie (Lampe ✗ : remplacement à valider par le Maître d'ouvrage ; HDMI ✗ : défectueux) &nbsp;·&nbsp; <span class="nc">–</span> non vérifié</div>
+  ${s.note?`<div class="gen"><b>Observations générales :</b> ${esc(s.note)}</div>`:''}
+  <div class="sp"></div>
+  <div class="sig"><div><div class="h">Le prestataire<small>${esc(st.entreprise)}</small></div><div class="f">Nom, qualité, cachet et signature</div></div>
+   <div><div class="h">Le Directeur de l'établissement<small>${esc(s.name)}</small></div><div class="f">Nom, cachet et signature</div></div></div>
+  <div class="ft"><span>${esc(st.entreprise)} · ${esc(st.adresse)} · Tél : ${esc(st.tel)} · ${esc(st.email)}</span><span>ICE ${esc(st.ice)} · IF ${esc(st.if)} · TP ${esc(st.tp)}</span></div>
+  </div>`;
+}
+
+/* ============ Actions ============ */
+function curDev(){return school(V.id).devices[V.i]}
+const ACT={
+ back(){back()},
+ 'open-school'(el){go({name:'school',id:el.dataset.id})},
+ 'open-dev'(el){go({name:'device',id:V.id,i:+el.dataset.i})},
+ 'add-dev'(){
+   const s=school(V.id);if(!s.date)s.date=today();
+   s.devices.push(newDevice());save();go({name:'device',id:s.id,i:s.devices.length-1});
+ },
+ set(el){const d=curDev(),k=el.dataset.k,v=el.dataset.v;d[k]=d[k]===v?'':v;save();render()},
+ remp(){const d=curDev();d.hdmiRemp=!d.hdmiRemp;save();render()},
+ 'all-ok'(){const d=curDev();CHECKS.forEach(c=>d[c[0]]='ok');save();render()},
+ 'save-dev'(){back()},
+ 'save-next'(){
+   const s=school(V.id);const prev=curDev();
+   const nd=newDevice();nd.model=prev.model||nd.model;s.devices.push(nd);save();
+   V={name:'device',id:s.id,i:s.devices.length-1};render();window.scrollTo(0,0);
+ },
+ 'del-dev'(){if(confirm('Supprimer cet appareil ?')){const s=school(V.id);s.devices.splice(V.i,1);save();back()}},
+ 'del-school'(){if(confirm('Supprimer cette école et tous ses appareils ?')){S.schools=S.schools.filter(x=>x.id!==V.id);save();back()}},
+ 'add-school'(){
+   const name=prompt("Nom de l'école :");if(!name)return;
+   const code=(prompt("Code de l'établissement :",'')||('X'+Date.now().toString(36))).toUpperCase();
+   if(school(code)){alert('Ce code existe déjà.');return}
+   S.schools.push({id:code,name,cycle:'Primaire',commune:'',expected:0,date:'',technicien:'',note:'',devices:[]});save();go({name:'school',id:code});
+ },
+ summary(){go({name:'summary'})},
+ preview(el){go({name:'preview',ids:[el.dataset.id]})},
+ 'preview-all'(){go({name:'preview',ids:S.schools.filter(s=>s.devices.length).map(s=>s.id)})},
+ print(){window.print()},
+ csv(){exportCSV()},
+ json(){download('sauvegarde-vp-'+today()+'.json',JSON.stringify(S),'application/json')},
+ import(){$('imp').click()}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const f=ACT[el.dataset.act];if(f)f(el);
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='q'){renderList();return}
+  const b=t.dataset&&t.dataset.b;if(!b)return;
+  const [sc,k]=b.split('.');
+  let v=t.value;
+  if(sc==='s'){const s=school(V.id);if(k==='expected')v=parseInt(v,10)||0;s[k]=v}
+  else if(sc==='d'){curDev()[k]=v}
+  else if(sc==='g'){S.settings[k]=v}
+  save();
+});
+$('imp').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const o=JSON.parse(r.result);if(!o.schools)throw 0;
+    if(confirm('Remplacer toutes les données actuelles par cette sauvegarde ?')){S=o;save();stack.length=0;V={name:'home'};render()}
+  }catch(err){alert('Fichier invalide.')}};
+  r.readAsText(f);e.target.value='';
+});
+
+/* ============ Export ============ */
+function download(name,content,type){
+  const blob=new Blob([content],{type});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+function exportCSV(){
+  const H=['Code','Etablissement','Commune','Date','Technicien','N°','Salle','Modele','N° serie','Heures lampe',...CHECKS.map(c=>c[1]),'HDMI remplace','Observations'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lab={ok:'OK',ko:'KO','':''};
+  const L=[H.map(q).join(';')];
+  S.schools.forEach(s=>s.devices.forEach((d,i)=>{
+    L.push([s.id,s.name,s.commune,fdate(s.date),s.technicien||S.settings.technicien,i+1,d.salle,d.model,d.serial,d.lampH,
+      ...CHECKS.map(c=>lab[d[c[0]]]),d.hdmiRemp?'Oui':'Non',d.obs].map(q).join(';'));
+  }));
+  download('maintenance-vp-'+today()+'.csv','\ufeff'+L.join('\r\n'),'text/csv;charset=utf-8');
+}
+
+/* ============ Démarrage ============ */
+load();render();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
